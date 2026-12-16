@@ -507,13 +507,15 @@ def main():
         append_log({"event": "no_token", "ok": False, "msg": "account1 no token"})
 
     # 账号2+：从 WB_ACCESS_TOKEN_N / WB_REFRESH_TOKEN_N 环境变量读取
+    # 注意：允许中间有缺号（如账号3/4/5/6 尚未配置 Secret），遇到空档跳过继续扫，不中断
     i = 2
-    while True:
+    while i <= 50:
         prefix = f"_{i}"
         tok_env = os.environ.get(f"WB_ACCESS_TOKEN{prefix}", "").strip()
         rt_env = os.environ.get(f"WB_REFRESH_TOKEN{prefix}", "").strip()
         if not tok_env and not rt_env:
-            break
+            i += 1
+            continue
         tok, uid_n, src = get_access_token(prefix)
         if tok:
             accounts.append((tok, uid_n, src, f"账号{i}"))
