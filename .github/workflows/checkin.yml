@@ -159,6 +159,15 @@ jobs:
           restore-keys: |
             wb-rt-a14-
 
+      - name: Restore refresh token cache (account15)
+        id: restore-refresh-15
+        uses: actions/cache/restore@v4
+        with:
+          path: .refresh_token_15
+          key: wb-rt-a15-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            wb-rt-a15-
+
       - name: Run check-in
         env:
           # 账号1（原有）
@@ -217,6 +226,10 @@ jobs:
           WB_ACCESS_TOKEN_14: ${{ secrets.WB_ACCESS_TOKEN_14 }}
           WB_REFRESH_TOKEN_14: ${{ secrets.WB_REFRESH_TOKEN_14 }}
           WB_USER_ID_14: ${{ secrets.WB_USER_ID_14 }}
+          # 账号15（本机当前登录账号 19823475010）
+          WB_ACCESS_TOKEN_15: ${{ secrets.WB_ACCESS_TOKEN_15 }}
+          WB_REFRESH_TOKEN_15: ${{ secrets.WB_REFRESH_TOKEN_15 }}
+          WB_USER_ID_15: ${{ secrets.WB_USER_ID_15 }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
@@ -337,3 +350,11 @@ jobs:
         with:
           path: .refresh_token_14
           key: wb-rt-a14-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Save refresh token cache (account15)
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: .refresh_token_15
+          key: wb-rt-a15-${{ github.run_id }}-${{ github.run_attempt }}
