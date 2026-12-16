@@ -2,9 +2,14 @@ name: WorkBuddy Daily Check-in
 
 on:
   schedule:
-    # 每天 01:30 北京时间 (UTC+8) 运行 -> UTC 17:30
-    # 参考同账号私有免费仓库（贴吧/网易云项目）实测：凌晨时段触发稳定，仅延迟大
+    # 主签到：每天 01:30 北京时间 (UTC 17:30)
     - cron: '30 17 * * *'
+    # 错峰补签兜底：14:00 / 20:00 北京时间 (UTC 06:00 / 12:00)
+    # GitHub 不保证 cron 准点，高峰期会跳过；脚本幂等，今日已签到会自动跳过，不会重复领取
+    - cron: '0 6 * * *'
+    - cron: '0 12 * * *'
+    # 02:30 补签位：原由 xm921009 看门狗触发，2026-12-05 该号被封后改由主仓自带 cron 顶上
+    - cron: '30 18 * * *'
   workflow_dispatch:   # 允许手动触发
 
 jobs:
@@ -82,6 +87,78 @@ jobs:
           restore-keys: |
             wb-rt-a6-
 
+      - name: Restore refresh token cache (account7)
+        id: restore-refresh-7
+        uses: actions/cache/restore@v4
+        with:
+          path: .refresh_token_7
+          key: wb-rt-a7-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            wb-rt-a7-
+
+      - name: Restore refresh token cache (account8)
+        id: restore-refresh-8
+        uses: actions/cache/restore@v4
+        with:
+          path: .refresh_token_8
+          key: wb-rt-a8-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            wb-rt-a8-
+
+      - name: Restore refresh token cache (account9)
+        id: restore-refresh-9
+        uses: actions/cache/restore@v4
+        with:
+          path: .refresh_token_9
+          key: wb-rt-a9-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            wb-rt-a9-
+
+      - name: Restore refresh token cache (account10)
+        id: restore-refresh-10
+        uses: actions/cache/restore@v4
+        with:
+          path: .refresh_token_10
+          key: wb-rt-a10-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            wb-rt-a10-
+
+      - name: Restore refresh token cache (account11)
+        id: restore-refresh-11
+        uses: actions/cache/restore@v4
+        with:
+          path: .refresh_token_11
+          key: wb-rt-a11-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            wb-rt-a11-
+
+      - name: Restore refresh token cache (account12)
+        id: restore-refresh-12
+        uses: actions/cache/restore@v4
+        with:
+          path: .refresh_token_12
+          key: wb-rt-a12-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            wb-rt-a12-
+
+      - name: Restore refresh token cache (account13)
+        id: restore-refresh-13
+        uses: actions/cache/restore@v4
+        with:
+          path: .refresh_token_13
+          key: wb-rt-a13-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            wb-rt-a13-
+
+      - name: Restore refresh token cache (account14)
+        id: restore-refresh-14
+        uses: actions/cache/restore@v4
+        with:
+          path: .refresh_token_14
+          key: wb-rt-a14-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            wb-rt-a14-
+
       - name: Run check-in
         env:
           # 账号1（原有）
@@ -108,6 +185,38 @@ jobs:
           WB_ACCESS_TOKEN_6: ${{ secrets.WB_ACCESS_TOKEN_6 }}
           WB_REFRESH_TOKEN_6: ${{ secrets.WB_REFRESH_TOKEN_6 }}
           WB_USER_ID_6: ${{ secrets.WB_USER_ID_6 }}
+          # 账号7（本机当前登录账号 17783854717）
+          WB_ACCESS_TOKEN_7: ${{ secrets.WB_ACCESS_TOKEN_7 }}
+          WB_REFRESH_TOKEN_7: ${{ secrets.WB_REFRESH_TOKEN_7 }}
+          WB_USER_ID_7: ${{ secrets.WB_USER_ID_7 }}
+          # 账号8（本机当前登录账号 19903791456）
+          WB_ACCESS_TOKEN_8: ${{ secrets.WB_ACCESS_TOKEN_8 }}
+          WB_REFRESH_TOKEN_8: ${{ secrets.WB_REFRESH_TOKEN_8 }}
+          WB_USER_ID_8: ${{ secrets.WB_USER_ID_8 }}
+          # 账号9（本机当前登录账号 19042900183）
+          WB_ACCESS_TOKEN_9: ${{ secrets.WB_ACCESS_TOKEN_9 }}
+          WB_REFRESH_TOKEN_9: ${{ secrets.WB_REFRESH_TOKEN_9 }}
+          WB_USER_ID_9: ${{ secrets.WB_USER_ID_9 }}
+          # 账号10（本机当前登录账号 18302353434）
+          WB_ACCESS_TOKEN_10: ${{ secrets.WB_ACCESS_TOKEN_10 }}
+          WB_REFRESH_TOKEN_10: ${{ secrets.WB_REFRESH_TOKEN_10 }}
+          WB_USER_ID_10: ${{ secrets.WB_USER_ID_10 }}
+          # 账号11（本机当前登录账号 18323403909）
+          WB_ACCESS_TOKEN_11: ${{ secrets.WB_ACCESS_TOKEN_11 }}
+          WB_REFRESH_TOKEN_11: ${{ secrets.WB_REFRESH_TOKEN_11 }}
+          WB_USER_ID_11: ${{ secrets.WB_USER_ID_11 }}
+          # 账号12（本机当前登录账号 18723812880）
+          WB_ACCESS_TOKEN_12: ${{ secrets.WB_ACCESS_TOKEN_12 }}
+          WB_REFRESH_TOKEN_12: ${{ secrets.WB_REFRESH_TOKEN_12 }}
+          WB_USER_ID_12: ${{ secrets.WB_USER_ID_12 }}
+          # 账号13（本机当前登录账号 15982198450）
+          WB_ACCESS_TOKEN_13: ${{ secrets.WB_ACCESS_TOKEN_13 }}
+          WB_REFRESH_TOKEN_13: ${{ secrets.WB_REFRESH_TOKEN_13 }}
+          WB_USER_ID_13: ${{ secrets.WB_USER_ID_13 }}
+          # 账号14（本机当前登录账号 18203041909）
+          WB_ACCESS_TOKEN_14: ${{ secrets.WB_ACCESS_TOKEN_14 }}
+          WB_REFRESH_TOKEN_14: ${{ secrets.WB_REFRESH_TOKEN_14 }}
+          WB_USER_ID_14: ${{ secrets.WB_USER_ID_14 }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
@@ -164,3 +273,67 @@ jobs:
         with:
           path: .refresh_token_6
           key: wb-rt-a6-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Save refresh token cache (account7)
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: .refresh_token_7
+          key: wb-rt-a7-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Save refresh token cache (account8)
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: .refresh_token_8
+          key: wb-rt-a8-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Save refresh token cache (account9)
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: .refresh_token_9
+          key: wb-rt-a9-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Save refresh token cache (account10)
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: .refresh_token_10
+          key: wb-rt-a10-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Save refresh token cache (account11)
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: .refresh_token_11
+          key: wb-rt-a11-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Save refresh token cache (account12)
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: .refresh_token_12
+          key: wb-rt-a12-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Save refresh token cache (account13)
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: .refresh_token_13
+          key: wb-rt-a13-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Save refresh token cache (account14)
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: .refresh_token_14
+          key: wb-rt-a14-${{ github.run_id }}-${{ github.run_attempt }}
