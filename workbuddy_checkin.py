@@ -277,6 +277,22 @@ def get_access_token(prefix=""):
                 return new_access, uid, "refresh"
         else:
             log(f"WARN [{account_label}] token 自动续期失败（来源 {rt_source}）: {result}")
+    # cache 里的 refresh 可能是被吊销的旧 token；再试一次 env Secret 里的 refresh（2026-12-18 复活场景）
+    env_rt = os.environ.get(f"WB_REFRESH_TOKEN{prefix}", "").strip()
+    if env_rt and env_rt != refresh_tok:
+        uid = os.environ.get(f"WB_USER_ID{prefix}", "").strip()
+        ok, result = try_refresh_token(env_rt, uid)
+        if ok:
+            new_access = result.get("accessToken", "")
+            new_refresh = result.get("refreshToken", "")
+            if new_refresh:
+                save_refresh_token(new_refresh, prefix)
+            if new_access:
+                days = (result.get("refreshExpiresIn") or 0) // 86400
+                log(f"✅ [{account_label}] token 自动续期成功（来源 env{prefix}，新 refresh 有效期约 {days} 天）")
+                return new_access, uid, "refresh"
+        else:
+            log(f"WARN [{account_label}] env refresh 也失败: {result}")
     # 退回原逻辑（环境变量 WB_ACCESS_TOKEN{prefix} 或本地登录态）
     return get_token(prefix)
 
