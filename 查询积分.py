@@ -20,14 +20,14 @@ import zipfile
 
 import requests
 
-REPO = "xm921016/workbuddy-auto-checkin"
+REPO = "xm921005/workbuddy-auto-checkin"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 API = "https://api.github.com"
 WF_NAME = "wb-point-query"
 WF_PATH = f".github/workflows/{WF_NAME}.yml"
 
 with open(os.path.join(BASE_DIR, "token不能上传仓库，不要删除文件.txt"), encoding="utf-8") as f:
-    PAT = f.read().split("\n")[1].strip()
+    PAT = f.read().split("\n")[13].strip()  # 行14 = xm921005
 H = {"Authorization": f"Bearer {PAT}", "Accept": "application/vnd.github+json"}
 
 # 云端执行体：只打印 QRY 行，不打印手机号（仓库是 public，日志对外可见）
